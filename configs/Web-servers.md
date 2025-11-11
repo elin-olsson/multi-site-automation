@@ -1,4 +1,3 @@
-Web-servers
 sudo nano /etc/hostname
 Web-servers
 
