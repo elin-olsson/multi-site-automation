@@ -1,4 +1,3 @@
-LibreNMS
 sudo nano /etc/hostname
 LibreNMS
 
