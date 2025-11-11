@@ -1,4 +1,3 @@
-Puppet-srv2
 sudo nano /etc/hostname
 Puppet2
 
