@@ -1,4 +1,3 @@
-LB-Ingress 
 sudo nano /etc/hostname
 LB-Ingress
 
