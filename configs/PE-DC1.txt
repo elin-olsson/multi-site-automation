@@ -1,4 +1,3 @@
-PE-DC1 (Cisco IOSv)
 enable
 conf t
 hostname PE-DC1
