@@ -1,4 +1,3 @@
-CE-DC2 (Arista VEOS)
 enable
 configure
 hostname CE-DC2
