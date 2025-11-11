@@ -1,4 +1,3 @@
-PuppetDB
 sudo nano /etc/hostname
 PuppetDB
 
