@@ -1,0 +1,42 @@
+CE-DC2 (Arista VEOS)
+enable
+configure
+hostname CE-DC2
+
+vlan 20
+   name SERVICES
+
+interface Ethernet1
+   description to PE-DC2 Gi0/2
+   no switchport
+   ip address 10.254.1.5/30
+   no shutdown
+
+interface Ethernet2
+   description to L3-SW
+   switchport access vlan 20
+   no shutdown
+
+interface Ethernet3
+   description to CE-DC (trunk, ej i bruk)
+   switchport trunk allowed vlan 20
+   switchport mode trunk
+   shutdown
+
+interface Vlan20
+   ip address 10.0.20.2/24
+   no shutdown
+
+ip routing
+
+ip route 0.0.0.0/0 10.0.20.1
+ip route 0.0.0.0/0 10.254.1.6
+
+router bgp 65000
+   bgp log-neighbor-changes
+   neighbor 10.254.1.2 remote-as 65010
+   neighbor 10.254.1.6 remote-as 65011
+   network 10.0.20.0/24
+
+end
+write memory

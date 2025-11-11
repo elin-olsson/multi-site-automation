@@ -1,0 +1,19 @@
+PE-DC2 (Cisco IOSv)
+enable
+conf t
+hostname PE-DC2
+
+interface GigabitEthernet0/2
+ description to CE-DC2 Eth1
+ ip address 10.254.1.6 255.255.255.252
+ no shutdown
+
+router bgp 65011
+ bgp log-neighbor-changes
+ neighbor 10.254.1.5 remote-as 65000
+
+! Routing tillbaka till DC-nätet
+ip route 10.0.20.0 255.255.255.0 10.254.1.5
+
+end
+wr
