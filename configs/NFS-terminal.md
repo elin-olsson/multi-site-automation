@@ -1,4 +1,3 @@
-NFS-Terminal
 sudo nano /etc/hostname
 NFS-terminal
 
