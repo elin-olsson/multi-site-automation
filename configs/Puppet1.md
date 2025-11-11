@@ -1,4 +1,3 @@
-Puppet-srv1
 sudo nano /etc/hostname
 Puppet1
 
