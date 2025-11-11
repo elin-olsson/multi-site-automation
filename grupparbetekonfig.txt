@@ -1,0 +1,117 @@
+PE-DC1 (cisco)
+interface GigabitEthernet0/0
+ ip address dhcp
+ ip nat outside
+!
+interface GigabitEthernet0/2
+ description to CE-DC Eth1
+ ip address 10.254.1.2 255.255.255.252
+ ip nat inside
+!
+router bgp 65010
+ bgp log-neighbor-changes
+ neighbor 10.254.1.1 remote-as 65000
+!
+ip nat inside source list DC-SERVICES interface GigabitEthernet0/0 overload
+ip route 0.0.0.0 0.0.0.0 192.168.122.1
+ip route 10.0.20.0 255.255.255.0 10.254.1.1
+!
+ip access-list standard DC-SERVICES
+ permit 10.0.20.0 0.0.0.255
+ 
+PE-DC2
+interface GigabitEthernet0/2
+ description to CE-DC Eth2
+ ip address 10.254.1.6 255.255.255.252
+! #Har inte satt något på gi 0/0 här än då NAT går genom PE-DC1 just nu
+!
+router bgp 65011
+ bgp log-neighbor-changes
+ neighbor 10.254.1.5 remote-as 65000
+!
+
+CE-DC1
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description to PE-DC1 Gi0/2
+   no switchport
+   ip address 10.254.1.1/30
+!
+interface Ethernet2
+   description to L3-SW
+   switchport access vlan 20
+!
+interface Ethernet3
+   description to L3-SW
+   shutdown
+   switchport trunk allowed vlan 20
+   switchport mode trunk
+!
+interface Vlan20
+   ip address 10.0.20.1/24
+!
+ip routing
+!
+ip route 0.0.0.0/0 10.254.1.2
+ip route 10.0.20.0/24 10.0.20.254
+!
+router bgp 65000
+   neighbor 10.254.1.2 remote-as 65010
+   neighbor 10.254.1.6 remote-as 65011
+
+CE-DC2
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description to PE-DC2 Gi0/2
+   switchport access vlan 20
+   no switchport
+   ip address 10.254.1.5/30
+!
+interface Ethernet2
+   description to L3-SW
+   switchport access vlan 20
+!
+interface Ethernet3
+   description to CE-DC
+   switchport trunk allowed vlan 20
+   switchport mode trunk
+!
+interface Vlan20
+   ip address 10.0.20.2/24
+!
+ip routing
+!
+ip route 0.0.0.0/0 10.0.20.1
+ip route 0.0.0.0/0 10.254.1.6
+
+L3-SW
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description to CE-DC1
+   switchport access vlan 20
+!
+interface Ethernet2
+   description to CE-DC2
+   switchport access vlan 20
+!
+interface Ethernet3
+   description to puppet-srv1
+   switchport access vlan 20
+!
+interface Ethernet4
+   description to puppet-db1
+   switchport access vlan 20
+!
+interface Vlan20
+   ip address 10.0.20.254/24
+!
+ip routing
+!
+ip route 0.0.0.0/0 10.0.20.1
+
