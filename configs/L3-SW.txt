@@ -1,4 +1,3 @@
-L3-SW (Arista VEOS)
 enable
 configure
 hostname L3-SW
