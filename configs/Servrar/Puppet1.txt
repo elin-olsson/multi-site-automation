@@ -14,7 +14,8 @@ auto ens4
 iface ens4 inet static
     address 10.0.20.40
     netmask 255.255.255.0
-    gateway 10.0.20.254
+    gateway 10.0.20.1
+    dns-nameservers 10.0.20.53 192.168.122.1
 sudo systemctl restart networking
 
 # puppet installation
@@ -33,4 +34,10 @@ sudo systemctl restart networking
 4. enable and restart puppetserver and puppet-agent
     sudo systemctl enable --now puppetserver puppet
     sudo restart puppet 
+
+5. sign certificate. kör som root: sudo -i
+puppetserver ca list --all
+puppetserver ca sign --certname <name>
+
+
 

@@ -1,0 +1,40 @@
+# dhcp 
+sudo apt install isc-dhcp-server install -y
+
+
+
+
+# dns
+1. sudo apt install bind9 dnsutils -y
+
+2. lägg till i /etc/bind/named.conf.local
+
+    zone "lab.local" {
+        type master;
+        file "/etc/bind/zones/db.lab.local";
+};
+
+3. konfigurera bind-filen @ /etc/bind/zones/db.lab.local
+  
+  ;
+; BIND data file for local loopback interface
+;
+$TTL    604800
+$ORIGIN  lab.local. ;base domain-name
+@       IN      SOA     nameserver-dhcp.lab.local. admin.lab.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      nameserver-dhcp
+@       IN      A       10.0.20.53
+@       IN      AAAA    ::1
+
+nameserver-dhcp IN A 10.0.20.53
+puppet1         IN A 10.0.20.40  ; puppet1
+puppet2         IN A 10.0.20.41  ; puppet2
+puppetdb        IN A 10.0.20.42  ; puppetDB
+puppet          IN A 10.0.20.10  ; HA-proxy
+ 
