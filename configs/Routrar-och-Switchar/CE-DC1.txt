@@ -30,6 +30,7 @@ ip routing
 
 ip route 0.0.0.0/0 10.254.1.2
 ip route 10.0.20.0/24 10.0.20.254
+ip route 10.254.1.4/30 10.0.20.2
 
 router bgp 65000
    bgp log-neighbor-changes
