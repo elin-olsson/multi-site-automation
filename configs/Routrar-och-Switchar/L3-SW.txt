@@ -5,6 +5,9 @@ hostname L3-SW
 vlan 20
    name SERVICES
 
+vlan 10
+   name HAProxy
+
 interface Ethernet1
    description to CE-DC1
    switchport access vlan 20
@@ -26,8 +29,8 @@ interface Ethernet4
    no shutdown
 
 interface Ethernet5
-   description to PuppetDB
-   switchport access vlan 20
+   description to HAProxy
+   switchport access vlan 10
    no shutdown
 
 interface Ethernet6
@@ -48,6 +51,10 @@ interface Ethernet8
 interface Ethernet9
    description to LibreNMS
    switchport access vlan 20
+   no shutdown
+
+interface Vlan10
+   ip address 10.0.10.1/24
    no shutdown
 
 interface Vlan20
