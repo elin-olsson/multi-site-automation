@@ -57,5 +57,10 @@ interface Vlan20
 ip routing
 ip route 0.0.0.0/0 10.0.20.1
 
+dns domain lab.local
+username netadmin role network-admin secret LabL0sen!
+management ssh
+   no shutdown
+
 end
 write memory
