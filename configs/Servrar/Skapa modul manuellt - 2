@@ -1,0 +1,104 @@
+Steg 1:
+
+Gå till modulens files-katalog:
+cd /etc/puppetlabs/code/environments/production/modules/site_base/files
+sudo nano motd
+Välkommen till fu-sn24-grupp-6 – denna nod hanteras av Puppet.
+
+Steg 2:
+
+sudo nano /etc/puppetlabs/code/environments/production/modules/site_base/manifests/init.pp
+  file { '/etc/motd':
+    ensure => file,
+    source => 'puppet:///modules/site_base/motd',
+    mode   => '0644',
+  }
+
+Hela klassen ska nu se ut så här:
+class site_base {
+
+  package { 'openssh-server':
+    ensure => installed,
+  }
+
+  service { 'ssh':
+    ensure     => running,
+    enable     => true,
+    require    => Package['openssh-server'],
+  }
+
+  file { '/etc/motd':
+    ensure => file,
+    source => 'puppet:///modules/site_base/motd',
+    mode   => '0644',
+  }
+
+}
+
+Steg 3:
+
+Testning:
+sudo puppet agent -t
+
+Förväntat output:
+Puppet upptäcker förändringen
+lägger in /etc/motd från modulen
+rapporterar att filen ändrats
+
+Kontrollera med: cat /etc/motd
+
+Steg 4:
+
+cd /etc/puppetlabs/code/environments/production/modules/site_base/manifests
+Skapa filen: sudo nano packages.pp
+
+Klistra in detta:
+class site_base::packages {
+
+  package { [
+      'curl',
+      'vim',
+      'net-tools',
+      'sudo',
+      'htop',
+      'tree',
+    ]:
+    ensure => installed,
+  }
+
+}
+
+sudo nano /etc/puppetlabs/code/environments/production/modules/site_base/manifests/init.pp
+Skall se ut såhär:
+class site_base {
+
+  include site_base::packages
+
+  package { 'openssh-server':
+    ensure => installed,
+  }
+
+  service { 'ssh':
+    ensure     => running,
+    enable     => true,
+    require    => Package['openssh-server'],
+  }
+
+  file { '/etc/motd':
+    ensure => file,
+    source => 'puppet:///modules/site_base/motd',
+    mode   => '0644',
+  }
+
+}
+
+Steg 5:
+Testa: sudo puppet agent -t
+which tree
+
+
+
+
+
+
+
