@@ -20,3 +20,10 @@ Host ce-dc1
 Host l3-sw
   HostName 10.0.30.1
   User netadmin
+
+# Anslut först från din host till PE-DC1. Därifrån kan du sedan anluta var du vill internt så länge routing finns
+# T ex 
+ssh -l netadmin 10.254.1.1     # till CE-DC1
+ssh -l netadmin 10.0.20.254    # till L3-SW (exempel-IP)
+ssh -l >användarnamn< 10.0.30.10        # till puppet-srv (Linux-användare)
+# osv... 
