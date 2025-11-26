@@ -13,6 +13,22 @@ iface ens4 inet static
     dns-nameservers 10.0.40.53 192.168.122.1
 sudo systemctl restart networking
 
+    # Gemensam lagring (enkel version via NFS)
+sudo apt install nfs-kernel-server -y
+sudo mkdir -p /srv/shared
+sudo chown -R nobody:nogroup /srv/shared
+
+sudo nano /etc/exports
+    # Lägg in denna längst ner
+    /srv/shared 10.0.20.0/24(rw,sync,no_subtree_check)
+
+    # Ladda reglerna, starta om tjänsten och kontrollera att det är aktivt
+exportfs -a
+systemctl restart nfs-kernel-server
+exportfs -v
+    # ska stå något i stil med 
+    # /srv/shared 10.0.20.0/24(rw,wdelay,root_squash,no_subtree_check,secure)
+
 
 # puppet installation
 1. add puppet repo
