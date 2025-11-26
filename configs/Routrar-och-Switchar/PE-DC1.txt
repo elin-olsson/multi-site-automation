@@ -18,12 +18,19 @@ router bgp 65010
  bgp log-neighbor-changes
  neighbor 10.254.1.1 remote-as 65000
 
+ip access-list standard DC-CE-LINK
+ permit 10.254.1.0 0.0.0.3
+ip access-list standard DC-HAPROXY
+ permit 10.0.10.0 0.0.0.255
 ip access-list standard DC-SERVICES
  permit 10.0.20.0 0.0.0.255
 
 ip nat inside source list DC-SERVICES interface GigabitEthernet0/0 overload
+ip nat inside source list DC-CE-LINK interface GigabitEthernet0/0 overload
+ip nat inside source list DC-HAPROXY interface GigabitEthernet0/0 overload
 
 ip route 0.0.0.0 0.0.0.0 192.168.122.1
+ip route 10.0.10.0 255.255.255.0 10.254.1.1
 ip route 10.0.20.0 255.255.255.0 10.254.1.1
 
 ip domain-name lab.local
