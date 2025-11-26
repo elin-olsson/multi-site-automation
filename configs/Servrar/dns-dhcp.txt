@@ -1,4 +1,6 @@
 sudo dhclient ens5
+sudo ip link set ens5 up
+systemctl restart networking
 ip a
 
 # dhcp 
