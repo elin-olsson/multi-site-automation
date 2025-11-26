@@ -1,5 +1,7 @@
+# WEB1
+
 sudo nano /etc/hostname
-Web-servers
+WEB1
 
 sudo nano /etc/network/interfaces
 auto lo
@@ -11,3 +13,6 @@ iface ens4 inet static
     netmask 255.255.255.0
     gateway 10.0.20.254
 sudo systemctl restart networking
+
+sudo nano /var/www/html/index.html
+<h1>WEB1</h1>
