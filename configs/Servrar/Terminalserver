@@ -25,3 +25,10 @@ done
 
   # Begränsa terminalservern till max 20 sessioner
 echo "*  hard  maxlogins  20" | sudo tee -a /etc/security/limits.conf
+
+  # Kräver nfs-kernel-server på puppet-db1 för att det ska funka
+  # För gemensam lagring
+sudo apt install nfs-common -y
+sudo mkdir -p /mnt/shared
+echo "10.0.20.31:/srv/shared /mnt/shared nfs defaults 0 0" | sudo tee -a /etc/fstab
+mount 10.0.20.42:/srv/shared /mnt/shared
