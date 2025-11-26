@@ -1,0 +1,11 @@
+#/etc/haproxy/haproxy.cfg
+
+frontend http_in
+    bind *:80
+    default_backend webservers
+
+backend webservers
+    balance roundrobin
+    server web1 10.0.10.21:80 check
+    server web2 10.0.10.22:80 check
+    server web3 10.0.10.23:80 check
