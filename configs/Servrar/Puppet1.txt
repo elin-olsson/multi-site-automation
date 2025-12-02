@@ -27,15 +27,20 @@ sudo systemctl restart networking
   sudo apt update
   sudo apt install puppetserver puppetdb-termini -y
 
-3. update config file /etc/puppetlabs/puppet/puppet.com add:
+# 3. Uppdatera config-filen /etc/puppetlabs/puppet/puppet.conf och lägg till:
    [main]
    server = puppet1.lab.local
+   certname = puppet1.lab.local
 
-4. enable and restart puppetserver and puppet-agent
+# 4. Justera minnesinställningar för puppetserver
+  nano /etc/default/puppetserver
+  JAVA_ARGS="-Xms512m -Xmx512m"
+
+5. enable and restart puppetserver and puppet-agent
     sudo systemctl enable --now puppetserver puppet
     sudo restart puppet 
 
-5. sign certificate. kör som root: sudo -i
+6. sign certificate. kör som root: sudo -i
 puppetserver ca list --all
 puppetserver ca sign --certname <name>
 
