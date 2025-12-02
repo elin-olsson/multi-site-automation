@@ -1,0 +1,29 @@
+sudo nano /etc/hostname
+WEB2
+
+sudo nano /etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.20.22
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53
+
+sudo systemctl restart networking
+
+sudo apt update
+sudo apt install apache2 -y
+
+sudo nano /var/www/html/index.html
+<h1>WEB SERVER 2</h1>
+<p>IP Address: 10.0.20.22</p>
+<p>Hostname: WEB2</p>
+<p>Location: Data Center VLAN20</p>
+
+sudo systemctl enable apache2
+sudo systemctl start apache2
+
+sudo systemctl status apache
