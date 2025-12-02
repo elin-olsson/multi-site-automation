@@ -1,0 +1,20 @@
+hostname PE-B
+!
+interface GigabitEthernet0/0
+ description WAN-uplink
+ ip address dhcp
+ no shut
+!
+interface GigabitEthernet0/1
+ description Link-to-CE-B
+ ip address 10.254.2.5 255.255.255.252
+ no shut
+!
+router bgp 65000
+ bgp log-neighbor-changes
+ !
+ neighbor 10.254.2.6 remote-as 65000
+ !
+ address-family ipv4
+  neighbor 10.254.2.6 activate
+ exit-address-family
