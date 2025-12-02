@@ -45,4 +45,74 @@ puppetserver ca list --all
 puppetserver ca sign --certname <name>
 
 
+# 7. Skapa thin_client modulen för tunna klienter i brancher
+cd /etc/puppetlabs/code/environments/production/modules/
+mkdir -p thin_client/manifests thin_client/files thin_client/templates
 
+nano thin_client/manifests/init.pp
+class thin_client {
+  if $facts['os']['family'] == 'Debian' {
+    include thin_client::debian
+  } elsif $facts['os']['family'] == 'windows' {
+    include thin_client::windows
+  }
+}
+
+nano thin_client/manifests/debian.pp
+class thin_client::debian {
+  package { ['xrdp', 'freerdp2', 'puppet-agent']:
+    ensure => installed,
+  }
+  
+  service { 'xrdp':
+    ensure => running,
+    enable => true,
+    require => Package['xrdp'],
+  }
+  
+  file { '/etc/puppetlabs/puppet/puppet.conf':
+    ensure  => file,
+    content => epp('thin_client/puppet.conf.epp', {
+      'puppet_server' => 'puppet1.lab.local',
+    }),
+  }
+}
+
+nano thin_client/manifests/windows.pp
+class thin_client::windows {
+  package { 'puppet-agent':
+    ensure   => installed,
+    provider => 'chocolatey',
+  }
+  
+  registry::value { 'Puppet Server':
+    key   => 'HKLM\Software\PuppetLabs\Puppet',
+    value => 'server',
+    data  => 'puppet1.lab.local',
+  }
+  
+  service { 'RemoteDesktopServices':
+    ensure => running,
+    enable => true,
+  }
+}
+
+nano thin_client/templates/puppet.conf.epp
+[main]
+server = <%= $puppet_server %>
+certname = <%= $trusted['certname'] %>
+environment = production
+
+# 8. Lägg till node-deklarationer för tunna klienter i site.pp
+nano /etc/puppetlabs/code/environments/production/manifests/site.pp
+node 'debian-client.lab.local' {
+  include thin_client
+}
+
+node 'windows-client.lab.local' {
+  include thin_client
+}
+
+# 9. Signera certifikat för tunna klienter
+puppetserver ca sign --certname debian-client.lab.local
+puppetserver ca sign --certname windows-client.lab.local
