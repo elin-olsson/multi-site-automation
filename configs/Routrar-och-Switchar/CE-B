@@ -1,0 +1,25 @@
+hostname CE-B
+!
+interface GigabitEthernet0/0
+ description Link-to-PE-B
+ ip address 10.254.2.6 255.255.255.252
+ no shut
+!
+interface GigabitEthernet0/1
+ description LAN-B
+ ip address 10.2.30.1 255.255.255.0
+ no shut
+!
+interface Loopback0
+ ip address 10.255.9.12 255.255.255.255
+!
+router bgp 65000
+ bgp log-neighbor-changes
+ !
+ neighbor 10.254.2.5 remote-as 65000
+ !
+ address-family ipv4
+  network 10.2.30.0 mask 255.255.255.0
+  network 10.255.9.12 mask 255.255.255.255
+  neighbor 10.254.2.5 activate
+ exit-address-family
