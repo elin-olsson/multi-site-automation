@@ -7,9 +7,9 @@ iface lo inet loopback
 
 auto ens4
 iface ens4 inet static
-    address 10.0.20.23
+    address 10.0.10.23
     netmask 255.255.255.0
-    gateway 10.0.20.254
+    gateway 10.0.10.254
     dns-nameservers 10.0.20.53
 
 sudo systemctl restart networking
@@ -19,9 +19,9 @@ sudo apt install apache2 -y
 
 sudo nano /var/www/html/index.html
 <h1>WEB SERVER 3</h1>
-<p>IP Address: 10.0.20.23</p>
+<p>IP Address: 10.0.10.23</p>
 <p>Hostname: WEB3</p>
-<p>Location: Data Center VLAN20</p>
+<p>Location: Data Center VLAN10 (MGMT)</p>
 
 sudo systemctl enable apache2
 sudo systemctl start apache2

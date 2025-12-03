@@ -1,3 +1,16 @@
+sudo nano /etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.10.10
+    netmask 255.255.255.0
+    gateway 10.0.10.254
+    dns-nameservers 10.0.20.53
+
+sudo systemctl restart networking
+
 sudo nano /etc/haproxy/haproxy.cfg
 global
     log /dev/log local0
@@ -6,13 +19,13 @@ global
     maxconn 2048
 
 defaults
-    log     global
-    mode    http
-    option  httplog
-    option  dontlognull
+    log global
+    mode http
+    option httplog
+    option dontlognull
     timeout connect 5s
-    timeout client  50s
-    timeout server  50s
+    timeout client 50s
+    timeout server 50s
 
 frontend http_in
     bind 10.0.10.10:80
@@ -25,3 +38,4 @@ backend web_backend
     server web2 10.0.10.22:80 check
     server web3 10.0.10.23:80 check
 
+sudo systemctl restart haproxy
