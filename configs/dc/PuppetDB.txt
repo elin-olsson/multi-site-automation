@@ -1,7 +1,10 @@
-sudo nano /etc/hostname
+Hostname: PuppetDB
+IP: 10.0.20.42
+
+--- /etc/hostname ---
 PuppetDB
 
-sudo nano /etc/network/interfaces
+--- /etc/network/interfaces ---
 auto lo
 iface lo inet loopback
 
@@ -9,45 +12,13 @@ auto ens4
 iface ens4 inet static
     address 10.0.20.42
     netmask 255.255.255.0
-    gateway 10.0.20.1
-    dns-nameservers 10.0.40.53 192.168.122.1
-sudo systemctl restart networking
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53 192.168.122.1
 
-    # Gemensam lagring (enkel version via NFS)
-sudo apt install nfs-kernel-server -y
-sudo mkdir -p /srv/shared
-sudo chown -R nobody:nogroup /srv/shared
+--- /etc/exports (NFS) ---
+# Delad lagring till Terminalservern
+/srv/shared 10.0.20.0/24(rw,sync,no_subtree_check)
 
-sudo nano /etc/exports
-    # Lägg in denna längst ner
-    /srv/shared 10.0.20.0/24(rw,sync,no_subtree_check)
-
-    # Ladda reglerna, starta om tjänsten och kontrollera att det är aktivt
-exportfs -a
-systemctl restart nfs-kernel-server
-exportfs -v
-    # ska stå något i stil med 
-    # /srv/shared 10.0.20.0/24(rw,wdelay,root_squash,no_subtree_check,secure)
-
-
-# puppet installation
-1. add puppet repo
-  wget https://apt.puppetlabs.com/puppet8-release-bookworm.deb
-  sudo dpkg -i puppet8-release-bookworm.deb
-
-2. update and install
-  sudo apt update
-  sudo apt install puppet
-
-3. update config file /etc/puppetlabs/puppet/puppet.com add:
-   [main]
-   server = puppet1.lab.local
-
-4. enable and restart puppetserver and puppet-agent
-    sudo systemctl enable --now puppet
-    sudo restart puppet 
-
-5. koppla certifikat med server 
-sudo -i
-puppet agent -t    # efter server har signerat agents certifikat, kör puppet agent -t igen för att ladda ner katalogen
-
+--- /etc/puppetlabs/puppet/puppet.conf ---
+[main]
+server = puppet1.lab.local
