@@ -1,0 +1,7 @@
+root@puppet1:/etc/puppetlabs/code/environments/production/modules/profile/files/pxe# cat pxelinux-default 
+DEFAULT install
+
+LABEL install
+    KERNEL debian-installer/amd64/linux
+    INITRD debian-installer/amd64/initrd.gz
+    APPEND auto url=http://10.0.20.50/preseed.cfg priority=critical

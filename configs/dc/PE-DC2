@@ -29,11 +29,9 @@ router bgp 65011
   redistribute static
  exit-address-family
 !
-! Statiska rutter (från din show ip route)
 ip route 0.0.0.0 0.0.0.0 192.168.122.1
 ip route 10.0.20.0 255.255.255.0 10.254.1.5
 !
-! NAT-konfiguration (bevarad från gamla filen)
 ip access-list standard DC-SERVICES
  permit 10.0.20.0 0.0.0.255
 !

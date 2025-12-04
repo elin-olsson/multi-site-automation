@@ -21,9 +21,7 @@ interface GigabitEthernet0/2
 router bgp 65010
  bgp router-id 10.254.1.2
  bgp log-neighbor-changes
- ! Granne mot Kund (CE-DC1)
  neighbor 10.254.1.1 remote-as 65000
- ! Grannar mot Internet/Andra PEs (från din show output)
  neighbor 192.168.122.200 remote-as 65002
  neighbor 192.168.122.248 remote-as 65001
  !
@@ -36,12 +34,10 @@ router bgp 65010
   redistribute static
  exit-address-family
 !
-! Statiska rutter för att hitta tillbaka till DC-näten via CE
 ip route 10.0.10.0 255.255.255.0 10.254.1.1
 ip route 10.0.20.0 255.255.255.0 10.254.1.1
 ip route 0.0.0.0 0.0.0.0 192.168.122.1
 !
-! NAT-konfiguration (bevarad från gamla filen)
 ip access-list standard DC-NETWORKS
  permit 10.0.0.0 0.255.255.255
  permit 10.254.0.0 0.0.255.255

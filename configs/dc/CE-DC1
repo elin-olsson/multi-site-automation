@@ -21,10 +21,7 @@ interface Vlan20
 !
 ip routing
 !
-! Routing: Default route ut mot PE-DC1
 ip route 0.0.0.0/0 10.254.1.2
-!
-! Routing: Nå PE-DC2 (backup-vägen) via CE-DC2
 ip route 10.254.1.4/30 10.0.20.2
 !
 router bgp 65000

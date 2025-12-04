@@ -3,6 +3,7 @@ hostname PE-A
 interface GigabitEthernet0/0
  description WAN-uplink
  ip address dhcp
+ ip nat outside
  no shut
 !
 interface GigabitEthernet0/1

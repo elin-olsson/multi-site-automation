@@ -43,10 +43,7 @@ interface Vlan20
 !
 ip routing
 !
-! Default route till CE-DC1 (Gateway of last resort)
 ip route 0.0.0.0/0 10.0.20.1
-!
-! Statisk rutt till Branch A (från din show ip route)
 ip route 10.1.30.0/24 10.0.20.1
 !
 management ssh
