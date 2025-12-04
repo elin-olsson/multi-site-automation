@@ -1,0 +1,15 @@
+# Sökväg på Puppet Master: /etc/puppetlabs/code/environments/production/modules/profile/templates/pxe/winpe.ipxe.erb
+#!ipxe
+
+dhcp
+# Hårkodat IP till Puppet/PXE-servern
+set base-url http://10.0.20.50/winpe
+
+# Laddar wimboot och de nödvändiga Windows-bootfilerna via HTTP
+kernel ${base-url}/wimboot
+initrd ${base-url}/bootmgr      bootmgr
+initrd ${base-url}/BCD          BCD
+initrd ${base-url}/boot.sdi     boot.sdi
+initrd ${base-url}/boot.wim     boot.wim
+
+boot

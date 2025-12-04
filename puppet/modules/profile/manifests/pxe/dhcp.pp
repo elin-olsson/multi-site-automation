@@ -1,4 +1,4 @@
-root@puppet1:/etc/puppetlabs/code/environments/production/modules/profile/manifests/pxe# cat dhcp.pp 
+# Sökväg på Puppet Master: /etc/puppetlabs/code/environments/production/modules/profile/manifests/pxe/dhcp.pp
 class profile::pxe::dhcp {
 
   package { 'isc-dhcp-server':
