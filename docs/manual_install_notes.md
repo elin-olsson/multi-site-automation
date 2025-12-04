@@ -163,16 +163,19 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
 2. Installera Puppet Agent:
    `sudo apt install puppet-agent -y`
 
-3. Konfigurera Puppet Agent:
+3. Lägg till Puppet i PATH (för att kunna köra 'puppet' direkt):
+   `echo 'export PATH=$PATH:/opt/puppetlabs/bin' >> ~/.bashrc && source ~/.bashrc`
+
+4. Konfigurera Puppet Agent:
    - Redigera `/etc/puppetlabs/puppet/puppet.conf`:
      `[main]`
      `server = puppet1.lab.local`
      `certname = pxe-srv.lab.local`
 
-4. Starta agenten:
+5. Starta agenten:
    `sudo systemctl enable --now puppet`
 
-5. Signera certifikat (på Puppet1):
+6. Signera certifikat (på Puppet1):
    `sudo /opt/puppetlabs/bin/puppetserver ca sign --certname pxe-srv.lab.local`
 
 ## Felsökning 
