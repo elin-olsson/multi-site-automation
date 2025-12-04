@@ -33,3 +33,26 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
 ## LibreNMS
 1. Sätt hostname: `sudo hostnamectl set-hostname LibreNMS`
 2. Konfigurera nätverk (Statisk IP 10.0.20.60)
+
+## Terminalserver
+1. Konfigurera nätverk (Statisk IP 10.0.20.30)
+2. Installera SSH: `sudo apt install openssh-server`
+3. Konfigurera UFW (Brandvägg):
+   ```bash
+   sudo apt install ufw -y
+   sudo ufw default deny incoming
+   sudo ufw allow from 10.0.20.0/24 to any port 22
+   sudo ufw enable
+
+# Loopa 1 till 20 och skapa användare utan lösenordsprompt
+for i in $(seq -w 1 20); do
+   sudo adduser user$i --disabled-password --gecos ""
+done
+
+# Installera NFS-klient och skapa mapp
+sudo apt install nfs-common -y
+sudo mkdir -p /mnt/shared
+
+# Montera utdelning från PuppetDB (10.0.20.42) persistent
+echo "10.0.20.42:/srv/shared /mnt/shared nfs defaults 0 0" | sudo tee -a /etc/fstab
+sudo mount -a
