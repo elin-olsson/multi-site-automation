@@ -1,4 +1,17 @@
-sudo nano /etc/network/interfaces
+Hostname: haproxy
+IP: 10.0.10.10
+
+--- /etc/hosts ---
+127.0.0.1       localhost
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       debian
+
+--- /etc/network/interfaces ---
+source /etc/network/interfaces.d/*
+
 auto lo
 iface lo inet loopback
 
@@ -9,9 +22,7 @@ iface ens4 inet static
     gateway 10.0.10.254
     dns-nameservers 10.0.20.53
 
-sudo systemctl restart networking
-
-sudo nano /etc/haproxy/haproxy.cfg
+--- /etc/haproxy/haproxy.cfg ---
 global
     log /dev/log local0
     log /dev/log local1 notice
@@ -28,6 +39,7 @@ defaults
     timeout server 50s
 
 frontend http_in
+    # Lyssnar på nodens IP (Senare VIP)
     bind 10.0.10.10:80
     default_backend web_backend
 
@@ -38,4 +50,9 @@ backend web_backend
     server web2 10.0.10.22:80 check
     server web3 10.0.10.23:80 check
 
-sudo systemctl restart haproxy
+listen stats
+    bind 10.0.10.10:1936
+    stats enable
+    stats uri /
+    stats hide-version
+    stats auth admin:password123
