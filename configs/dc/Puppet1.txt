@@ -1,0 +1,29 @@
+Hostname: puppet1
+FQDN: puppet1.lab.local
+IP: 10.0.20.40
+Role: Primary Puppet Master & PXE/Provisioning Server
+
+--- /etc/hostname ---
+puppet1.lab.local
+
+--- /etc/hosts ---
+10.0.20.40 puppet1.lab.local puppet1
+
+--- /etc/network/interfaces ---
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.20.40
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53
+
+--- /etc/puppetlabs/puppet/puppet.conf ---
+[main]
+server = puppet1.lab.local
+certname = puppet1.lab.local
+
+--- /etc/default/puppetserver ---
+JAVA_ARGS="-Xms512m -Xmx512m"

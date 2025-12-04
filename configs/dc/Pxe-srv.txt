@@ -1,6 +1,24 @@
-sudo apt install puppet-agent
+Hostname: pxe-srv
+FQDN: pxe-srv.lab.local
+IP: 10.0.20.50
+Role: PXE Provisioning Server
 
-# /etc/puppetlabs/puppet/puppet.conf
+--- /etc/hostname ---
+pxe-srv.lab.local
+
+--- /etc/hosts ---
+10.0.20.50 pxe-srv.lab.local
+10.0.20.40 puppet1.lab.local puppet1
+
+--- /etc/network/interfaces ---
+auto ens4
+iface ens4 inet static
+    address 10.0.20.50
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53
+
+--- /etc/puppetlabs/puppet/puppet.conf ---
 [main]
 server = puppet1.lab.local
 environment = production
@@ -10,15 +28,3 @@ certname = pxe-srv.lab.local
 report = true
 usecacheonfailure = true
 pluginsync = true
-
-
-# /etc/hosts
-127.0.0.1       localhost
-::1             localhost ip6-localhost ip6-loopback
-ff02::1         ip6-allnodes
-ff02::2         ip6-allrouters
-
-127.0.1.1       debian
-10.0.20.50      pxe-srv.lab.local
-10.0.20.40 puppet1.lab.local puppet1
-

@@ -174,3 +174,8 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
 
 5. Signera certifikat (på Puppet1):
    `sudo /opt/puppetlabs/bin/puppetserver ca sign --certname pxe-srv.lab.local`
+
+## Felsökning 
+**SSH mot äldre Cisco-enheter**
+Om du får problem med "key-exchange method" när du ansluter till Cisco-routrar/switchar från moderna servrar (t.ex. Puppet), använd följande flaggor för att tillåta äldre algoritmer:
+`ssh -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa <användare>@<ip-adress>`
