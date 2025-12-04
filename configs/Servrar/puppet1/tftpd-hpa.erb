@@ -1,0 +1,7 @@
+root@puppet1:/etc/puppetlabs/code/environments/production/modules/profile/templates/pxe# cat tftpd-hpa.erb 
+# /etc/default/tftpd-hpa
+
+TFTP_USERNAME="tftp"
+TFTP_DIRECTORY="/srv/tftp"
+TFTP_ADDRESS="0.0.0.0:69"
+TFTP_OPTIONS="--secure"
