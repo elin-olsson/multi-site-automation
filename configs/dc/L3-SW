@@ -1,0 +1,55 @@
+hostname L3-SW
+!
+username netadmin role network-admin secret LabL0sen!
+dns domain lab.local
+!
+vlan 10
+   name HAProxy
+!
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description Link-to-CE-DC1
+   switchport access vlan 20
+!
+interface Ethernet2
+   description Link-to-CE-DC2
+   switchport access vlan 20
+!
+interface Ethernet3
+   description Server-Port-1
+   switchport access vlan 20
+!
+interface Ethernet4
+   description Server-Port-2
+   switchport access vlan 20
+!
+interface Ethernet5
+   description Server-Port-3
+   switchport access vlan 20
+!
+interface Ethernet6
+   description Link-to-LB-Ingress
+   switchport access vlan 10
+!
+interface Vlan10
+   description HAProxy-VIP-Net
+   ip address 10.0.10.254/24
+!
+interface Vlan20
+   description Services-Gateway
+   ip address 10.0.20.254/24
+!
+ip routing
+!
+! Default route till CE-DC1 (Gateway of last resort)
+ip route 0.0.0.0/0 10.0.20.1
+!
+! Statisk rutt till Branch A (från din show ip route)
+ip route 10.1.30.0/24 10.0.20.1
+!
+management ssh
+   no shutdown
+!
+end
