@@ -14,12 +14,15 @@ interface Loopback0
  ip address 10.255.9.12 255.255.255.255
 !
 router bgp 65000
+ bgp router-id 10.255.9.12
  bgp log-neighbor-changes
- !
- neighbor 10.254.2.5 remote-as 65000
- !
- address-family ipv4
-  network 10.2.30.0 mask 255.255.255.0
-  network 10.255.9.12 mask 255.255.255.255
-  neighbor 10.254.2.5 activate
- exit-address-family
+ network 10.2.30.0 mask 255.255.255.0
+ network 10.255.9.12 mask 255.255.255.255
+ neighbor 10.254.2.5 remote-as 65002
+ neighbor 10.254.2.5 route-map PERMIT-ALL in
+!
+ip prefix-list PERMIT-ALL seq 5 permit 0.0.0.0/0 le 32
+route-map PERMIT-ALL permit 10
+ match ip address prefix-list PERMIT-ALL
+!
+no ip route 10.0.20.0 255.255.255.0 10.254.2.5
