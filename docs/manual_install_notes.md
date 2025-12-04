@@ -1,6 +1,6 @@
 # Manuella Installationsanteckningar
 
-Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Puppet tar över).
+Här samlar vi kommandon och steg för att manuellt sätta upp noderna.
 
 ## DNS & DHCP (nameserver-dhcp)
 
@@ -139,10 +139,10 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
    - Redigera `/etc/hosts`: Lägg till `10.0.20.40 puppet1.lab.local puppet1`
 
 2. Installera Puppet Server:
-   - `wget https://apt.puppetlabs.com/puppet8-release-bookworm.deb`
-   - `sudo dpkg -i puppet8-release-bookworm.deb`
+   - `wget [https://apt.puppetlabs.com/puppet7-release-bullseye.deb](https://apt.puppetlabs.com/puppet7-release-bullseye.deb)`
+   - `sudo dpkg -i puppet7-release-bullseye.deb`
    - `sudo apt update`
-   - `sudo apt install puppetserver puppetdb-termini -y`
+   - `sudo apt install puppetserver -y`
 
 3. Konfigurera Puppet Server:
    - Redigera `/etc/puppetlabs/puppet/puppet.conf`:
@@ -194,7 +194,20 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
    iG1GR8%2BwITMGZskP9f4z9K84QOMpJDmSL5BwPBueYErdQEoByZsGhHmA5NX\
    3IPesahPunRmOvhxHYkdNVA94XrR8aoarfE4BbzreoiZKqHUBE%2BzYpFmnlw%3D%3D" ```
 
-## Felsökning 
-**SSH mot äldre Cisco-enheter**
-Om du får problem med "key-exchange method" när du ansluter till Cisco-routrar/switchar från moderna servrar (t.ex. Puppet), använd följande flaggor för att tillåta äldre algoritmer:
-`ssh -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa <användare>@<ip-adress>`
+## Felsökning
+1. **SSH mot äldre Cisco-enheter:**
+   Om du får problem med "key-exchange method" när du ansluter till
+   Cisco-routrar/switchar från moderna servrar (t.ex. Puppet), använd
+   följande flaggor för att tillåta äldre algoritmer:
+   `ssh -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa <användare>@<ip-adress>`
+
+2. **PXE-Boot & Nätverksanalys (Branch A/B):**
+   Dessa steg körs på PXE/DHCP-servern (`pxe-srv.lab.local`) för att se vad som händer när en klient i filialen försöker boota. Detta verifierar att DHCP Relay fungerar korrekt.
+
+   **Trafikanalys (Kolla om trafik når servern):**
+   Kör: `sudo tcpdump -ni ens4 port 67 or port 68`
+   *Vad du ska se:* Klientens begäran (`DISCOVER/REQUEST`) och serverns svar (`OFFER/ACK`). Om du **inte** ser trafik, har DHCP Relay på Branch-routern misslyckats.
+
+   **DHCP-loggar (Kolla serversvaret):**
+   Kör: `sudo journalctl -u isc-dhcp-server -f`
+   *Vad du ska se:* Att servern tilldelar IP och skickar ut `next-server` (PXE-serverns IP) och `filename`.
