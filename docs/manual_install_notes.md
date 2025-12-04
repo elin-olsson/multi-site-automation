@@ -29,3 +29,7 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
    - `sudo apt install apache2 -y`
 4. Skapa startsida: `sudo nano /var/www/html/index.html`
 5. Aktivera: `sudo systemctl enable apache2 && sudo systemctl start apache2`
+
+## LibreNMS
+1. Sätt hostname: `sudo hostnamectl set-hostname LibreNMS`
+2. Konfigurera nätverk (Statisk IP 10.0.20.60)
