@@ -156,27 +156,43 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna (innan Pu
 
 ## PXE Server (pxe-srv)
 
-1. Konfigurera nätverk (Statisk IP 10.0.20.50)
-   - `sudo hostnamectl set-hostname pxe-srv.lab.local`
-   - Redigera `/etc/hosts`: Lägg till både `10.0.20.50 pxe-srv.lab.local` och `10.0.20.40 puppet1.lab.local puppet1`
+1. Konfigurera nätverk (Statisk IP 10.0.20.50):
+   `sudo hostnamectl set-hostname pxe-srv.lab.local`
+   Redigera `/etc/hosts`: Lägg till både `10.0.20.50 pxe-srv.lab.local` och `10.0.20.40 puppet1.lab.local puppet1`
 
 2. Installera Puppet Agent:
    `sudo apt install puppet-agent -y`
 
-3. Lägg till Puppet i PATH (för att kunna köra 'puppet' direkt):
+3. Lägg till Puppet i PATH:
    `echo 'export PATH=$PATH:/opt/puppetlabs/bin' >> ~/.bashrc && source ~/.bashrc`
 
 4. Konfigurera Puppet Agent:
-   - Redigera `/etc/puppetlabs/puppet/puppet.conf`:
-     `[main]`
-     `server = puppet1.lab.local`
-     `certname = pxe-srv.lab.local`
+   Redigera `/etc/puppetlabs/puppet/puppet.conf`:
+   `[main]`
+   `server = puppet1.lab.local`
+   `certname = pxe-srv.lab.local`
 
 5. Starta agenten:
    `sudo systemctl enable --now puppet`
 
 6. Signera certifikat (på Puppet1):
    `sudo /opt/puppetlabs/bin/puppetserver ca sign --certname pxe-srv.lab.local`
+
+7. Hämta Windows 10 ISO (för WinPE):
+   ```bash
+   curl -L -A "Mozilla/5.0" -o /root/Win10.iso \
+   "https://software.download.prss.microsoft.com/dbazure/\
+   Win10_22H2_Swedish_x64v1.iso?\
+   t=85673b2a-741e-4e35-84d0-b9f30be06140&\
+   P1=1764942742&\
+   P2=601&\
+   P3=2&\
+   P4=0mt4VP5in12SUxN5JcrOCPZp%2BOlqG0F1zkfHuhFNpdMuP0mVMi%2Bo7%2F\
+   mdT2cqSAVYuUjaBS9yz2QEnWQ%2B%2FBC%2FPGvKVFjMUa%2BskvWzrKQeN5f4\
+   cnxVwaIqziWBVfNrp4wNHyXYT%2BrF9OENbVS9r%2FC51GnK4yrGN5kmHTyKB\
+   KSrA9QnuF%2BxhAUdaYKd8kdjGKeHS2ROy0VrA7QbO1xzxO2RjX1kEkU4xkfh\
+   iG1GR8%2BwITMGZskP9f4z9K84QOMpJDmSL5BwPBueYErdQEoByZsGhHmA5NX\
+   3IPesahPunRmOvhxHYkdNVA94XrR8aoarfE4BbzreoiZKqHUBE%2BzYpFmnlw%3D%3D" ```
 
 ## Felsökning 
 **SSH mot äldre Cisco-enheter**
