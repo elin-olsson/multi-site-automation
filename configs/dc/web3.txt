@@ -1,7 +1,16 @@
-sudo nano /etc/hostname
+Hostname: WEB3
+IP: 10.0.10.23
+
+--- /etc/hostname ---
 WEB3
 
-sudo nano /etc/network/interfaces
+--- /etc/network/interfaces ---
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
 auto lo
 iface lo inet loopback
 
@@ -12,18 +21,8 @@ iface ens4 inet static
     gateway 10.0.10.254
     dns-nameservers 10.0.20.53
 
-sudo systemctl restart networking
-
-sudo apt update
-sudo apt install apache2 -y
-
-sudo nano /var/www/html/index.html
+--- /var/www/html/index.html ---
 <h1>WEB SERVER 3</h1>
 <p>IP Address: 10.0.10.23</p>
 <p>Hostname: WEB3</p>
 <p>Location: Data Center VLAN10 (MGMT)</p>
-
-sudo systemctl enable apache2
-sudo systemctl start apache2
-
-sudo systemctl status apache2
