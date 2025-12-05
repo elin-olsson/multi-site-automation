@@ -3,10 +3,10 @@ hostname L3-SW
 username netadmin role network-admin secret LabL0sen!
 dns domain lab.local
 !
-# --- VRF DEFINITION ---
-vrf instance MGMT
-vrf instance SERVICES
-vrf instance USER
+# --- VRF DEFINITION (Arista Syntax) ---
+vrf definition MGMT
+vrf definition SERVICES
+vrf definition USER
 
 !
 vlan 10
@@ -15,8 +15,6 @@ vlan 10
 vlan 20
    name SERVICES
 !
-# --- AKTIVA INTERFACEN ---
-
 interface Ethernet1
    description Link-to-CE-DC1
    switchport access vlan 20
@@ -34,8 +32,6 @@ interface Ethernet4
    switchport access vlan 10
 !
 
-# --- OANVÄNDA INTERFACEN STÄNGS NER ---
-# (Ethernet5 och Ethernet6 tas bort/stängs ner baserat på din begäran)
 interface Ethernet5
    shutdown
 !
@@ -43,36 +39,37 @@ interface Ethernet6
    shutdown
 !
 
-# --- VRF ASSIGNMENT (SVI:er) ---
+# --- VRF ASSIGNMENT (SVI:er - Arista Syntax) ---
 interface Vlan10
    description HAProxy-VIP-Net (SERVICES VRF)
-   vrf routing SERVICES
+   vrf SERVICES
    ip address 10.0.10.254/24
 !
 interface Vlan20
    description Services-Gateway (MGMT VRF)
-   vrf routing MGMT
+   vrf MGMT
    ip address 10.0.20.254/24
 !
 ip routing
 !
-# --- VRF ROUTING (OFÖRÄNDRAT) ---
+# --- VRF ROUTING (Arista Syntax) ---
 router bgp 65000
     router-id 10.255.0.254
     !
-    address-family ipv4 vrf MGMT
+    # MGMT VRF
+    address-family ipv4
+    router bgp 65000 vrf MGMT
       network 10.0.20.0/24
       ip route 0.0.0.0/0 10.0.20.1
       ip route 10.1.30.0/24 10.0.20.1
-    exit-address-family
     !
-    address-family ipv4 vrf SERVICES
+    # SERVICES VRF
+    router bgp 65000 vrf SERVICES
         ip route 0.0.0.0/0 10.0.20.1 
-    exit-address-family
     !
-    address-family ipv4 vrf USER
+    # USER VRF
+    router bgp 65000 vrf USER
         ip route 0.0.0.0/0 10.0.20.1 
-    exit-address-family
 
 !
 management ssh
