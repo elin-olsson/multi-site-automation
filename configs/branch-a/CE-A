@@ -19,5 +19,12 @@ router bgp 65000
  network 10.1.30.0 mask 255.255.255.0
  network 10.255.0.11 mask 255.255.255.255
  neighbor 10.254.2.2 remote-as 65001
+ neighbor 10.254.2.2 route-map DEFAULT-IN in
+ no neighbor 10.254.2.2 default-originate
 !
-ip route 0.0.0.0 0.0.0.0 192.168.122.1
+ip prefix-list DEFAULT-ROUTE seq 5 permit 0.0.0.0/0
+!
+route-map DEFAULT-IN permit 10
+ match ip address prefix-list DEFAULT-ROUTE
+!
+no ip route 0.0.0.0 0.0.0.0 192.168.122.1
