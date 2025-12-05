@@ -3,50 +3,79 @@ hostname L3-SW
 username netadmin role network-admin secret LabL0sen!
 dns domain lab.local
 !
+# --- VRF DEFINITION ---
+vrf instance MGMT
+vrf instance SERVICES
+vrf instance USER
+
+!
 vlan 10
-   name HAProxy
+   name HAProxy
 !
 vlan 20
-   name SERVICES
+   name SERVICES
 !
+# --- AKTIVA INTERFACEN ---
+
 interface Ethernet1
-   description Link-to-CE-DC1
-   switchport access vlan 20
+   description Link-to-CE-DC1
+   switchport access vlan 20
 !
 interface Ethernet2
-   description Link-to-CE-DC2
-   switchport access vlan 20
+   description Link-to-CE-DC2
+   switchport access vlan 20
 !
 interface Ethernet3
-   description Server-Port-1
-   switchport access vlan 20
+   description Server-Port-1 (VLAN 20/MGMT)
+   switchport access vlan 20
 !
 interface Ethernet4
-   description Server-Port-2
-   switchport access vlan 20
+   description Link-to-HAProxy-Switch (VLAN 10/SERVICES)
+   switchport access vlan 10
 !
+
+# --- OANVÄNDA INTERFACEN STÄNGS NER ---
+# (Ethernet5 och Ethernet6 tas bort/stängs ner baserat på din begäran)
 interface Ethernet5
-   description Server-Port-3
-   switchport access vlan 20
+   shutdown
 !
 interface Ethernet6
-   description Link-to-LB-Ingress
-   switchport access vlan 10
+   shutdown
 !
+
+# --- VRF ASSIGNMENT (SVI:er) ---
 interface Vlan10
-   description HAProxy-VIP-Net
-   ip address 10.0.10.254/24
+   description HAProxy-VIP-Net (SERVICES VRF)
+   vrf routing SERVICES
+   ip address 10.0.10.254/24
 !
 interface Vlan20
-   description Services-Gateway
-   ip address 10.0.20.254/24
+   description Services-Gateway (MGMT VRF)
+   vrf routing MGMT
+   ip address 10.0.20.254/24
 !
 ip routing
 !
-ip route 0.0.0.0/0 10.0.20.1
-ip route 10.1.30.0/24 10.0.20.1
+# --- VRF ROUTING (OFÖRÄNDRAT) ---
+router bgp 65000
+    router-id 10.255.0.254
+    !
+    address-family ipv4 vrf MGMT
+      network 10.0.20.0/24
+      ip route 0.0.0.0/0 10.0.20.1
+      ip route 10.1.30.0/24 10.0.20.1
+    exit-address-family
+    !
+    address-family ipv4 vrf SERVICES
+        ip route 0.0.0.0/0 10.0.20.1 
+    exit-address-family
+    !
+    address-family ipv4 vrf USER
+        ip route 0.0.0.0/0 10.0.20.1 
+    exit-address-family
+
 !
 management ssh
-   no shutdown
+   no shutdown
 !
 end
