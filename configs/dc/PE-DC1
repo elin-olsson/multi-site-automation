@@ -27,7 +27,7 @@ router bgp 65010
  !
  address-family ipv4
   neighbor 10.254.1.1 activate
-  neighbor 10.254.1.1 default-originate
+  neighbor 10.254.1.1 default-originate  <--- NYTT KOMMANDO
   neighbor 192.168.122.200 activate
   neighbor 192.168.122.248 activate
   redistribute connected
