@@ -4,3 +4,9 @@
 
 ssh -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa >användarnamn<@>ip-adress<
 
+# lägg till i /etc/ssh/ssh_config som en permanent lösning till alla enheter
+Host *
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+
