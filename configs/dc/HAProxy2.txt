@@ -1,3 +1,27 @@
+Hostname: haproxy2
+IP: 10.0.10.11
+
+--- /etc/hosts ---
+127.0.0.1       localhost
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       debian
+
+--- /etc/network/interfaces ---
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.10.11
+    netmask 255.255.255.0
+    gateway 10.0.10.254
+    dns-nameservers 10.0.20.53
+
 --- /etc/haproxy/haproxy.cfg ---
 global
     log /dev/log local0
