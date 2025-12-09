@@ -4,6 +4,11 @@ hostname CE-DC1
 username netadmin role network-admin secret LabL0sen!
 dns domain lab.local
 !
+! --- VRF DEFINITIONS (NYTT) ---
+vrf instance MGMT
+vrf instance SERVICES
+vrf instance USER
+!
 vlan 20
    name SERVICES
 !
@@ -40,7 +45,6 @@ ip prefix-list DEFAULT-ROUTE seq 5 permit 0.0.0.0/0
 route-map DEFAULT-IN permit 10
  match ip address prefix-list DEFAULT-ROUTE
 !
-! Denna rad var den som saknades!
 route-map DEFAULT-IN permit 20
 !
 management ssh
