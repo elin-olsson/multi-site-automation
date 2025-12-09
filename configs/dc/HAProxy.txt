@@ -40,7 +40,7 @@ defaults
 
 frontend http_in
     # Lyssnar på VIP (som VRRP/keepalived lägger på interfacet)
-    bind 10.0.10.100:80
+    bind *:80
     default_backend web_backend
 
 backend web_backend
