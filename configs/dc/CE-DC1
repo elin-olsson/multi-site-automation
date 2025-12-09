@@ -1,3 +1,4 @@
+conf ter
 hostname CE-DC1
 !
 username netadmin role network-admin secret LabL0sen!
@@ -46,3 +47,4 @@ management ssh
    no shutdown
 !
 end
+wr
