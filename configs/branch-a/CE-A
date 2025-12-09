@@ -1,4 +1,15 @@
+conf ter
 hostname CE-A
+!
+! --- VRF DEFINITIONS (NYTT) ---
+ip vrf MGMT
+ rd 1:10
+!
+ip vrf SERVICES
+ rd 1:20
+!
+ip vrf USER
+ rd 1:30
 !
 interface GigabitEthernet0/0
  description Link-to-PE-A
@@ -28,3 +39,6 @@ route-map DEFAULT-IN permit 10
  match ip address prefix-list DEFAULT-ROUTE
 !
 no ip route 0.0.0.0 0.0.0.0 192.168.122.1
+!
+end
+wr
