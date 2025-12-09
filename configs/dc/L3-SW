@@ -1,72 +1,54 @@
+conf ter
 hostname L3-SW
 !
 username netadmin role network-admin secret LabL0sen!
 dns domain lab.local
 !
-# --- VRF DEFINITION ---
-vrf definition MGMT
-vrf definition SERVICES
-vrf definition USER
-
+! --- VRF DEFINITIONS (NYTT) ---
+vrf instance MGMT
+vrf instance SERVICES
+vrf instance USER
 !
 vlan 10
-   name HAProxy
+   name HAProxy
 !
 vlan 20
-   name SERVICES
+   name SERVICES
 !
 interface Ethernet1
-   description Link-to-CE-DC1
-   switchport access vlan 20
+   description Link-to-CE-DC1
+   switchport access vlan 20
 !
 interface Ethernet2
-   description Link-to-CE-DC2
-   switchport access vlan 20
+   description Link-to-CE-DC2
+   switchport access vlan 20
 !
 interface Ethernet3
-   description Server-Port-1 (VLAN 20/MGMT)
-   switchport access vlan 20
+   description Server-Port-1 (VLAN 20/MGMT)
+   switchport access vlan 20
 !
 interface Ethernet4
-   description Link-to-HAProxy-Switch (VLAN 10/SERVICES)
-   switchport access vlan 10
+   description Link-to-HAProxy-Switch (VLAN 10/SERVICES)
+   switchport access vlan 10
 !
-
 interface Ethernet5
-   shutdown
+   shutdown
 !
 interface Ethernet6
-   shutdown
+   shutdown
 !
-
-# --- VRF ASSIGNMENT (SVI:er) ---
 interface Vlan10
-   description HAProxy-VIP-Net (SERVICES VRF)
-   vrf SERVICES
-   ip address 10.0.10.254/24
+   description HAProxy-VIP-Net
+   ip address 10.0.10.254/24
 !
 interface Vlan20
-   description Services-Gateway (MGMT VRF)
-   vrf MGMT
-   ip address 10.0.20.254/24
+   description Services-Gateway
+   ip address 10.0.20.254/24
 !
 ip routing
 !
-# --- KORRIGERAD VRF ROUTING (Statisk Arista Syntax) ---
-# Standardrutt fôr MGMT VRF ut via CE-DC1/2 nät
-ip route vrf MGMT 0.0.0.0/0 10.0.20.1
-# Rutt till Branch A nätet via CE-DC1/2 nät
-ip route vrf MGMT 10.1.30.0/24 10.0.20.1
-
-# Standardrutt fôr SERVICES VRF ut via MGMT VLAN (10.0.20.1)
-ip route vrf SERVICES 0.0.0.0/0 10.0.20.1
-
-# Standardrutt fôr USER VRF ut via MGMT VLAN (10.0.20.1)
-ip route vrf USER 0.0.0.0/0 10.0.20.1
-
-! (Borttagen BGP-sektion)
-
 management ssh
-   no shutdown
+   no shutdown
 !
 end
+wr
