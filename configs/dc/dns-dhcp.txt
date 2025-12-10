@@ -1,0 +1,94 @@
+Hostname: nameserver-dhcp
+IP: 10.0.20.53
+
+--- /etc/hosts ---
+127.0.0.1       localhost
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       debian
+10.0.20.53      nameserver-dhcp.lab.local nameserver-dhcp
+
+--- /etc/network/interfaces ---
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+   address 10.0.20.53
+   netmask 255.255.255.0
+   gateway 10.0.20.254
+   dns-nameservers 8.8.8.8 192.168.122.1
+
+auto ens5
+iface ens5 inet dhcp
+
+--- /etc/dhcp/dhcpd.conf ---
+option domain-name "lab.local";
+option domain-name-servers 10.0.20.53;
+option subnet-mask 255.255.255.0;
+default-lease-time 600;
+max-lease-time 7200;
+ddns-update-style none;
+authoritative;
+log-facility local7;
+
+# DC Services VLAN
+subnet 10.0.20.0 netmask 255.255.255.0 {
+   range 10.0.20.100 10.0.20.200;
+   option routers 10.0.20.254;
+   option broadcast-address 10.0.20.255;
+}
+
+# Branch A LAN
+subnet 10.1.30.0 netmask 255.255.255.0 {
+   range 10.1.30.100 10.1.30.200;
+   option routers 10.1.30.1;
+}
+
+# Branch B LAN
+subnet 10.2.30.0 netmask 255.255.255.0 {
+   range 10.2.30.100 10.2.30.200;
+   option routers 10.2.30.1;
+}
+
+--- /etc/bind/named.conf.options ---
+options {
+       directory "/var/cache/bind";
+       forwarders {
+             8.8.8.8;
+             8.8.4.4;
+       };
+       dnssec-validation auto;
+       recursion yes;
+       allow-query { any; };
+       listen-on { any; };
+       listen-on-v6 { any; };
+       allow-transfer { none; };
+};
+
+--- /etc/bind/named.conf.local ---
+zone "lab.local" {
+   type master;
+   file "/etc/bind/zones/db.lab.local";
+};
+
+--- /etc/bind/zones/db.lab.local ---
+$TTL    604800
+$ORIGIN lab.local.
+@       IN      SOA     nameserver-dhcp.lab.local. admin.lab.local. (
+                             3         ; Serial
+                        604800         ; Refresh
+                         86400         ; Retry
+                       2419200         ; Expire
+                        604800 )       ; Negative Cache TTL
+;
+@       IN      NS      nameserver-dhcp.lab.local.
+@       IN      A       10.0.20.53
+
+nameserver-dhcp IN A 10.0.20.53
+puppet1         IN A 10.0.20.40
+puppet2         IN A 10.0.20.41
+puppetdb        IN A 10.0.20.42
+pxe-srv         IN A 10.0.20.50

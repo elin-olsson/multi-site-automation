@@ -1,0 +1,50 @@
+hostname PE-DC1
+!
+ip domain-name lab.local
+crypto key generate rsa modulus 2048
+ip ssh version 2
+!
+username netadmin privilege 15 secret LabL0sen!
+!
+interface GigabitEthernet0/0
+ description INTERNET
+ ip address dhcp
+ ip nat outside
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Link-to-CE-DC1
+ ip address 10.254.1.2 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+router bgp 65010
+ bgp router-id 10.254.1.2
+ bgp log-neighbor-changes
+ neighbor 10.254.1.1 remote-as 65000
+ neighbor 192.168.122.200 remote-as 65002
+ neighbor 192.168.122.248 remote-as 65001
+ !
+ address-family ipv4
+  neighbor 10.254.1.1 activate
+  neighbor 10.254.1.1 default-originate  <--- NYTT KOMMANDO
+  neighbor 192.168.122.200 activate
+  neighbor 192.168.122.248 activate
+  redistribute connected
+  redistribute static
+ exit-address-family
+!
+ip route 10.0.10.0 255.255.255.0 10.254.1.1
+ip route 10.0.20.0 255.255.255.0 10.254.1.1
+ip route 0.0.0.0 0.0.0.0 192.168.122.1
+!
+ip access-list standard DC-NETWORKS
+ permit 10.0.0.0 0.255.255.255
+ permit 10.254.0.0 0.0.255.255
+!
+ip nat inside source list DC-NETWORKS interface GigabitEthernet0/0 overload
+!
+line vty 0 4
+ login local
+ transport input ssh
+!

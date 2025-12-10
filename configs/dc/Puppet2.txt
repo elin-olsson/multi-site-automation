@@ -1,0 +1,23 @@
+Hostname: puppet2
+FQDN: puppet2.lab.local
+IP: 10.0.20.41
+
+--- /etc/hostname ---
+puppet2.lab.local
+
+--- /etc/hosts ---
+10.0.20.41 puppet2.lab.local puppet2
+
+--- /etc/network/interfaces ---
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.20.41
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+
+--- /etc/puppetlabs/puppet/puppet.conf ---
+[main]
+server = puppet2.lab.local

@@ -1,0 +1,22 @@
+L3-SW#show ip interface brief
+Interface              IP Address        Status    Protocol        MTU
+Management1            unassigned        down      down           1500
+Vlan10                 10.0.10.254/24    up        up             1500
+Vlan20                 10.0.20.254/24    up        up             1500
+
+L3-SW#show vlan brief
+VLAN  Name                             Status    Ports
+----- -------------------------------- --------- -------------------------------
+1     default                          active    
+10    VLAN0010                         active    Cpu, Et6, Et11, Et12, Et13
+                                                 Et14
+20    SERVICES                         active    Cpu, Et1, Et2, Et3, Et4, Et5
+                                                 Et7, Et8, Et9, Et10
+
+L3-SW#show ip route
+Gateway of last resort:
+ S      0.0.0.0/0 [1/0] via 10.0.20.1, Vlan20
+
+ C      10.0.10.0/24 is directly connected, Vlan10
+ C      10.0.20.0/24 is directly connected, Vlan20
+ S      10.1.30.0/24 [1/0] via 10.0.20.1, Vlan20

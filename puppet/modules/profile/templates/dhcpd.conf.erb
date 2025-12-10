@@ -1,0 +1,44 @@
+# Sökväg på Puppet Master: /etc/puppetlabs/code/environments/production/modules/profile/templates/pxe/dhcpd.conf.erb
+
+default-lease-time 600;
+max-lease-time 7200;
+
+ddns-update-style none;
+authoritative;
+log-facility local7;
+
+# --- DC / VLAN 20 ---
+subnet 10.0.20.0 netmask 255.255.255.0 {
+  range 10.0.20.100 10.0.20.199;
+  option routers 10.0.20.254;
+  option domain-name-servers 10.0.20.53;
+  next-server 10.0.20.50;
+  filename "pxelinux.0";
+}
+
+# --- Branch A (Shared Network) ---
+# Grupperar subnätet och aliaset så de delar pool
+shared-network BranchA {
+  subnet 10.1.30.0 netmask 255.255.255.0 {
+    range 10.1.30.100 10.1.30.200;
+    option routers 10.1.30.1;
+    option domain-name-servers 10.0.20.53;
+    next-server 10.0.20.50;
+    filename "pxelinux.0";
+  }
+  # Alias ligger nu INUTI shared-network
+  subnet 10.1.30.1 netmask 255.255.255.255 { }
+}
+
+# --- Branch B (Shared Network) ---
+shared-network BranchB {
+  subnet 10.2.30.0 netmask 255.255.255.0 {
+    range 10.2.30.100 10.2.30.200;
+    option routers 10.2.30.1;
+    option domain-name-servers 10.0.20.53;
+    next-server 10.0.20.50;
+    filename "ipxe.lkrn";
+  }
+  # Alias ligger nu INUTI shared-network
+  subnet 10.2.30.1 netmask 255.255.255.255 { }
+}

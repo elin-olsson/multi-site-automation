@@ -1,0 +1,30 @@
+Hostname: pxe-srv
+FQDN: pxe-srv.lab.local
+IP: 10.0.20.50
+Role: PXE Provisioning Server
+
+--- /etc/hostname ---
+pxe-srv.lab.local
+
+--- /etc/hosts ---
+10.0.20.50 pxe-srv.lab.local
+10.0.20.40 puppet1.lab.local puppet1
+
+--- /etc/network/interfaces ---
+auto ens4
+iface ens4 inet static
+    address 10.0.20.50
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53
+
+--- /etc/puppetlabs/puppet/puppet.conf ---
+[main]
+server = puppet1.lab.local
+environment = production
+certname = pxe-srv.lab.local
+
+[agent]
+report = true
+usecacheonfailure = true
+pluginsync = true

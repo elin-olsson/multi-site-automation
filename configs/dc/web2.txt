@@ -1,0 +1,28 @@
+Hostname: WEB2
+IP: 10.0.10.22
+
+--- /etc/hostname ---
+WEB2
+
+--- /etc/network/interfaces ---
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.10.22
+    netmask 255.255.255.0
+    gateway 10.0.10.254
+    dns-nameservers 10.0.20.53
+
+--- /var/www/html/index.html ---
+<h1>WEB SERVER 2</h1>
+<p>IP Address: 10.0.10.22</p>
+<p>Hostname: WEB2</p>
+<p>Location: Data Center VLAN10 (MGMT)</p>

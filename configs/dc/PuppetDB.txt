@@ -1,0 +1,24 @@
+Hostname: PuppetDB
+IP: 10.0.20.42
+
+--- /etc/hostname ---
+PuppetDB
+
+--- /etc/network/interfaces ---
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.20.42
+    netmask 255.255.255.0
+    gateway 10.0.20.254
+    dns-nameservers 10.0.20.53 192.168.122.1
+
+--- /etc/exports (NFS) ---
+# Delad lagring till Terminalservern
+/srv/shared 10.0.20.0/24(rw,sync,no_subtree_check)
+
+--- /etc/puppetlabs/puppet/puppet.conf ---
+[main]
+server = puppet1.lab.local

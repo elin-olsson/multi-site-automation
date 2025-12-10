@@ -1,0 +1,25 @@
+Hostname: Terminalserver
+IP: 10.0.20.30
+
+--- /etc/network/interfaces ---
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+     address 10.0.20.30
+     netmask 255.255.255.0
+     gateway 10.0.20.254
+     dns-nameservers 1.1.1.1 8.8.8.8
+
+--- /etc/security/limits.conf ---
+# Begränsa max inloggningar
+* hard  maxlogins  20
+
+--- /etc/fstab ---
+# NFS Mount från PuppetDB (Gemensam lagring)
+10.0.20.42:/srv/shared /mnt/shared nfs defaults 0 0
+
+--- Firewall (UFW) ---
+Default: deny incoming
+Allow: 10.0.20.0/24 (MGMT Subnet) to Port 22

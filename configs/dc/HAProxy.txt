@@ -1,0 +1,93 @@
+Hostname: haproxy
+IP: 10.0.10.10
+
+--- /etc/hosts ---
+127.0.0.1       localhost
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       debian
+
+--- /etc/network/interfaces ---
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto ens4
+iface ens4 inet static
+    address 10.0.10.10
+    netmask 255.255.255.0
+    gateway 10.0.10.254
+    dns-nameservers 10.0.20.53
+
+--- /etc/haproxy/haproxy.cfg ---
+global
+    log /dev/log local0
+    log /dev/log local1 notice
+    daemon
+    maxconn 2048
+
+defaults
+    log global
+    mode http
+    option httplog
+    option dontlognull
+    timeout connect 5s
+    timeout client 50s
+    timeout server 50s
+
+frontend http_in
+    # Lyssnar på VIP (som VRRP/keepalived lägger på interfacet)
+    bind *:80
+    default_backend web_backend
+
+backend web_backend
+    balance roundrobin
+    option httpchk GET /
+    server web1 10.0.10.21:80 check
+    server web2 10.0.10.22:80 check
+    server web3 10.0.10.23:80 check
+
+listen stats
+    # Stats-sida bara på HAProxy1:s *egna* IP
+    bind 10.0.10.10:1936
+    stats enable
+    stats uri /
+    stats hide-version
+    stats auth admin:password123
+
+
+--- /etc/keepalived/keepalived.conf ---
+global_defs {
+    router_id HAPROXY1
+}
+
+vrrp_script chk_haproxy {
+    script "/usr/bin/pgrep haproxy"
+    interval 2
+    fall 3
+    rise 3
+}
+
+vrrp_instance VI_1 {
+    state MASTER
+    interface ens4               # byt om ditt interface heter nåt annat
+    virtual_router_id 51
+    priority 150
+    advert_int 1
+
+    authentication {
+        auth_type PASS
+        auth_pass password123
+    }
+
+    virtual_ipaddress {
+        10.0.10.100/24 dev ens4
+    }
+
+    track_script {
+        chk_haproxy
+    }
+}

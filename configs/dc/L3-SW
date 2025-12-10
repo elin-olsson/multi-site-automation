@@ -1,0 +1,54 @@
+conf ter
+hostname L3-SW
+!
+username netadmin role network-admin secret LabL0sen!
+dns domain lab.local
+!
+! --- VRF DEFINITIONS (NYTT) ---
+vrf instance MGMT
+vrf instance SERVICES
+vrf instance USER
+!
+vlan 10
+   name HAProxy
+!
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description Link-to-CE-DC1
+   switchport access vlan 20
+!
+interface Ethernet2
+   description Link-to-CE-DC2
+   switchport access vlan 20
+!
+interface Ethernet3
+   description Server-Port-1 (VLAN 20/MGMT)
+   switchport access vlan 20
+!
+interface Ethernet4
+   description Link-to-HAProxy-Switch (VLAN 10/SERVICES)
+   switchport access vlan 10
+!
+interface Ethernet5
+   shutdown
+!
+interface Ethernet6
+   shutdown
+!
+interface Vlan10
+   description HAProxy-VIP-Net
+   ip address 10.0.10.254/24
+!
+interface Vlan20
+   description Services-Gateway
+   ip address 10.0.20.254/24
+!
+ip routing
+!
+management ssh
+   no shutdown
+!
+end
+wr

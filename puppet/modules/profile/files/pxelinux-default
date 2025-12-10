@@ -1,0 +1,21 @@
+# Sökväg på Puppet Master: /etc/puppetlabs/code/environments/production/modules/profile/files/pxe/pxelinux-default
+# PXELINUX Boot Menu - Hanterar val mellan Debian (Branch A) och Windows (Branch B/iPXE)
+
+default vesamenu.c32
+menu title Multi-Site Automation PXE Boot Menu
+timeout 600
+
+label 0
+  menu label ^1) Start Debian 12 Installer (Branch A)
+  kernel debian-installer/amd64/linux
+  append initrd=debian-installer/amd64/initrd.gz auto=true priority=critical url=http://10.0.20.50/preseed/debian-12.cfg vga=788 netcfg/dhcp_timeout=60
+
+label 1
+  menu label ^2) Chainload iPXE (Windows Install - Branch B)
+  kernel ipxe.lkrn
+  # Chainloadar till iPXE-scriptet som ligger på HTTP-servern
+  append dhcp && chain http://10.0.20.50/winpe.ipxe
+
+label 2
+  menu label ^3) Boot from Hard Drive
+  localboot 0

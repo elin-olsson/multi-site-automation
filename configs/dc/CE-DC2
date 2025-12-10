@@ -1,0 +1,56 @@
+conf ter
+hostname CE-DC2
+!
+username netadmin role network-admin secret LabL0sen!
+dns domain lab.local
+!
+! --- VRF DEFINITIONS (NYTT) ---
+vrf instance MGMT
+vrf instance SERVICES
+vrf instance USER
+!
+vlan 20
+   name SERVICES
+!
+interface Ethernet1
+   description Link-to-PE-DC2
+   no switchport
+   ip address 10.254.1.5/30
+!
+interface Ethernet2
+   description Link-to-L3-SW
+   switchport access vlan 20
+!
+interface Vlan20
+   description Services-Network
+   ip address 10.0.20.2/24
+!
+ip routing
+!
+# Tar bort statiska standardrutter (ska komma via BGP)
+no ip route 0.0.0.0/0 10.254.1.6
+no ip route 0.0.0.0/0 10.0.20.1
+# Rutten till PE-DC1's nät via CE-DC1's VLAN-interface är korrekt för redundans
+ip route 10.254.1.0/30 10.0.20.1
+!
+router bgp 65000
+   router-id 10.254.1.5
+   no neighbor 10.254.1.2 remote-as 65010
+   neighbor 10.254.1.6 remote-as 65011
+   neighbor 10.254.1.6 route-map DEFAULT-IN in
+   !
+   address-family ipv4
+      network 10.0.20.0/24
+      no neighbor 10.254.1.2 activate
+      neighbor 10.254.1.6 activate
+   !
+!
+ip prefix-list DEFAULT-ROUTE seq 5 permit 0.0.0.0/0
+!
+route-map DEFAULT-IN permit 10
+ match ip address prefix-list DEFAULT-ROUTE
+!
+route-map DEFAULT-IN permit 20
+!
+end
+wr
