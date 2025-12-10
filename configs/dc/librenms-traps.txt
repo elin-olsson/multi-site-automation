@@ -14,9 +14,34 @@ authCommunity net public
 # starta tjänsten
 sudo systemctl enable --now snmptrapd
 
+## cisco enheter
+conf t
+
+snmp-server group V3GROUP v3 priv
+snmp-server user authPrivUser V3GROUP v3 auth sha authPassword priv aes 128 privPassword 
+
+snmp-server group V3GROUP v3 auth authPrivUser
+snmp-server group V3GROUP v3 priv read ALL write ALL
+snmp-server view ALL iso included
+snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
+
+snmp-server host 10.0.20.60 version 3 priv authPrivUser
+end
+wr mem
+
+# i librenms -- /etc/snmp/snmptrapd.conf
+# kör show snmp user på cisco för att få EngineID
+disableAuthorization yes
+authCommunity log public
+authCommunity execute public
+authCommunity net public
+
+createUser -e 8000000903000C5BEE5B0000 authPrivUser SHA authPassword AES privPassword
+traphandle default /opt/librenms/snmptrap.php
+authUser log,execute,net authPrivUser
 
 
-## snmp config arista
+## snmp config arista (inte färdigt, har inte lyckats med att skicka och ta emot traps
 conf t
 snmp-server view ALL iso included
 snmp-server group V3GROUP v3 priv read ALL
