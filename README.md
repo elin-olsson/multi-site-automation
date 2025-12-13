@@ -35,7 +35,9 @@ Följ denna ordning för att sätta upp miljön från scratch i GNS3.
 ### 1. Nätverksinfrastruktur (Layer 1-3)
 Ladda in konfigurationerna från mappen `configs/` på respektive enhet.
 
-1.  **Topologi:** Koppla upp enligt diagram i `diagrams/`.
+![Topologi](diagrams/topology.png)
+
+1.  **Topologi:** Koppla upp enligt diagram i `diagrams/` (se bild ovan).
 2.  **Branch A & B:**
     * Applicera config på `CE-A` och `CE-B`.
     * Verifiera att eBGP etableras mot internetleverantören (PE).
