@@ -405,5 +405,5 @@ sudo tcpdump -ni ens4 port 67 or port 68
 sudo journalctl -u isc-dhcp-server -f
 ```
 *Vad du ska se:* IP-tilldelning, `next-server` (PXE-serverns IP) och `filename`
-```
+
 
