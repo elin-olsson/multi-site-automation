@@ -28,11 +28,11 @@ Här är en guide till var ni hittar specifik information i repot:
 
 ---
 
-## 🚀 Deployment Guide (Reproducera miljön)
+## 🚀 Deployment Guide 
 
 Följ denna ordning för att sätta upp miljön från scratch i GNS3.
 
-### 1. Nätverksinfrastruktur (Layer 1-3)
+### 1. Nätverksinfrastruktur 
 Ladda in konfigurationerna från mappen `configs/` på respektive enhet.
 
 ![Topologi](diagrams/topology.png)
@@ -45,7 +45,7 @@ Ladda in konfigurationerna från mappen `configs/` på respektive enhet.
 
 **Verifiering:** Se förväntat resultat i `docs/verification-CE-A.txt`.
 
-### 2. Infrastrukturtjänster (Bas)
+### 2. Infrastrukturtjänster 
 Innan automationen kan köras måste kärntjänsterna i DC installeras manuellt.
 **Se [`docs/manual_install_notes.md`](docs/manual_install_notes.md) för exakta kommandon.**
 
@@ -62,7 +62,7 @@ När Puppet Mastern är aktiv:
 
 ---
 
-## 🔐 Inloggningsuppgifter (Lab-miljö)
+## 🔐 Inloggningsuppgifter 
 
 
 | Enhet/Tjänst | Användare | Lösenord |
