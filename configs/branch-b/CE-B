@@ -18,24 +18,24 @@ interface GigabitEthernet0/0
 !
 interface GigabitEthernet0/1
  description LAN-B
- ip address 10.1.30.1 255.255.255.0
+ ip address 10.2.30.1 255.255.255.0
  no shut
 !
 interface Loopback0
- ip address 10.255.0.11 255.255.0.11 255.255.255.255
+ ip address 10.255.9.12 255.255.255.255
 !
 router bgp 65000
- bgp router-id 10.255.0.11
+ bgp router-id 10.255.9.12
  bgp log-neighbor-changes
  !
- ! Announce LAN + Loopback
- network 10.1.30.0 mask 255.255.255.0
- network 10.255.0.11 mask 255.255.255.255
+ ! Announce LAN + Loopback (Branch B Net)
+ network 10.2.30.0 mask 255.255.255.0
+ network 10.255.9.12 mask 255.255.255.255
  !
- ! Neighbor towards PE
- neighbor 10.254.2.2 remote-as 65001
- neighbor 10.254.2.2 route-map DEFAULT-IN in
- no neighbor 10.254.2.2 default-originate
+ ! Neighbor towards PE-B (AS 65002)
+ neighbor 10.254.2.5 remote-as 65002
+ neighbor 10.254.2.5 route-map DEFAULT-IN in
+ no neighbor 10.254.2.5 default-originate
 !
 ip prefix-list DEFAULT-ROUTE seq 5 permit 0.0.0.0/0
 !
@@ -46,4 +46,3 @@ no ip route 0.0.0.0 0.0.0.0 192.168.122.1
 !
 end
 wr
-
