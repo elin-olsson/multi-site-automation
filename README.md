@@ -63,16 +63,6 @@ När Puppet Mastern är aktiv:
 
 ---
 
-## 🔐 Inloggningsuppgifter  
-
-| Enhet/Tjänst | Användare | Lösenord |
-| :--- | :--- | :--- |
-| **Nätverksenheter** | `netadmin` | `LabL0sen!` |
-| **Linux (Root)** | `root` | *(Se lab-instruktion)* |
-| **HAProxy Stats** | `admin` | `password123` |
-| **SNMPv3 User** | `authPrivUser` | `authPassword` / `privPassword` |
-| **LibreNMS GUI** | `librenms` | `password` |
-
 ---
 
 ## ✅ Status vid inlämning
