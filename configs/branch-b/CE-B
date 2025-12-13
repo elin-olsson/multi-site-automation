@@ -13,7 +13,7 @@ ip vrf USER
 !
 interface GigabitEthernet0/0
  description Link-to-PE-B
- ip address 10.254.2.1 255.255.255.252
+ ip address 10.254.2.6 255.255.255.252
  no shut
 !
 interface GigabitEthernet0/1
