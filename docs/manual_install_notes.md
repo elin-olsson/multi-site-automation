@@ -54,12 +54,56 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna.
 5. Aktivera:
    `sudo systemctl enable apache2 && sudo systemctl start apache2`
 
-## LibreNMS
+## LibreNMS (Övervakning & SNMP Traps)
 
-1. Sätt hostname:
-   `sudo hostnamectl set-hostname LibreNMS`
+1. Konfigurera nätverk:
+   - IP: `10.0.20.60`
+   - Gateway: `10.0.20.254`
+   - Hostname: `LibreNMS`
 
-2. Konfigurera nätverk (Statisk IP 10.0.20.60)
+2. Installation:
+   Följ officiell dokumentation för Ubuntu/Debian (Nginx, PHP, MariaDB).
+
+3. Konfigurera SNMP Trap Daemon (på LibreNMS-servern):
+   `sudo apt install snmptrapd`
+
+   Redigera `/etc/snmp/snmptrapd.conf` och lägg in:
+   `disableAuthorization yes`
+   `authCommunity log public`
+   `authCommunity execute public`
+   `authCommunity net public`
+   `createUser -e 8000000903000C5BEE5B0000 authPrivUser SHA authPassword AES privPassword`
+   `traphandle default /opt/librenms/snmptrap.php`
+
+   Starta tjänsten:
+   `sudo systemctl enable --now snmptrapd`
+
+4. Konfigurera Cisco-enheter (SNMPv3 & Traps):
+   `conf t`
+   `snmp-server group V3GROUP v3 priv`
+   `snmp-server user authPrivUser V3GROUP v3 auth sha authPassword priv aes 128 privPassword`
+   `snmp-server group V3GROUP v3 auth authPrivUser`
+   `snmp-server group V3GROUP v3 priv read ALL write ALL`
+   `snmp-server view ALL iso included`
+   `snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart`
+   `snmp-server host 10.0.20.60 version 3 priv authPrivUser`
+
+5. Konfigurera Arista-enheter (CE-DC):
+   `conf t`
+   `snmp-server view ALL iso included`
+   `snmp-server group V3GROUP v3 priv read ALL`
+   `snmp-server user authPrivUser V3GROUP v3 auth sha authPassword priv aes privPassword`
+   `snmp-server host 10.0.20.60 vrf default version 3 priv authPrivUser`
+   `snmp-server enable traps bgp`
+   `snmp-server enable traps ospf`
+   `snmp-server enable traps snmp`
+
+6. Lägg till enheter i Web-GUI:
+   - Gå till http://10.0.20.60
+   - Add Device -> Hostname: (IP till router)
+   - SNMP Version: v3
+   - Auth Level: authPriv
+   - Crypto: SHA / AES
 
 ## Terminalserver
 
@@ -139,7 +183,7 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna.
    - Redigera `/etc/hosts`: Lägg till `10.0.20.40 puppet1.lab.local puppet1`
 
 2. Installera Puppet Server:
-   - `wget [https://apt.puppetlabs.com/puppet7-release-bullseye.deb](https://apt.puppetlabs.com/puppet7-release-bullseye.deb)`
+   - `wget https://apt.puppetlabs.com/puppet7-release-bullseye.deb`
    - `sudo dpkg -i puppet7-release-bullseye.deb`
    - `sudo apt update`
    - `sudo apt install puppetserver -y`
@@ -179,20 +223,7 @@ Här samlar vi kommandon och steg för att manuellt sätta upp noderna.
    `sudo /opt/puppetlabs/bin/puppetserver ca sign --certname pxe-srv.lab.local`
 
 7. Hämta Windows 10 ISO (för WinPE):
-   ```bash
-   curl -L -A "Mozilla/5.0" -o /root/Win10.iso \
-   "https://software.download.prss.microsoft.com/dbazure/\
-   Win10_22H2_Swedish_x64v1.iso?\
-   t=85673b2a-741e-4e35-84d0-b9f30be06140&\
-   P1=1764942742&\
-   P2=601&\
-   P3=2&\
-   P4=0mt4VP5in12SUxN5JcrOCPZp%2BOlqG0F1zkfHuhFNpdMuP0mVMi%2Bo7%2F\
-   mdT2cqSAVYuUjaBS9yz2QEnWQ%2B%2FBC%2FPGvKVFjMUa%2BskvWzrKQeN5f4\
-   cnxVwaIqziWBVfNrp4wNHyXYT%2BrF9OENbVS9r%2FC51GnK4yrGN5kmHTyKB\
-   KSrA9QnuF%2BxhAUdaYKd8kdjGKeHS2ROy0VrA7QbO1xzxO2RjX1kEkU4xkfh\
-   iG1GR8%2BwITMGZskP9f4z9K84QOMpJDmSL5BwPBueYErdQEoByZsGhHmA5NX\
-   3IPesahPunRmOvhxHYkdNVA94XrR8aoarfE4BbzreoiZKqHUBE%2BzYpFmnlw%3D%3D" ```
+   `curl -L -A "Mozilla/5.0" -o /root/Win10.iso "https://software.download.prss.microsoft.com/dbazure/Win10_22H2_Swedish_x64v1.iso?t=85673b2a-741e-4e35-84d0-b9f30be06140&P1=1764942742&P2=601&P3=2&P4=0mt4VP5in12SUxN5JcrOCPZp%2BOlqG0F1zkfHuhFNpdMuP0mVMi%2Bo7%2FmdT2cqSAVYuUjaBS9yz2QEnWQ%2B%2FBC%2FPGvKVFjMUa%2BskvWzrKQeN5f4cnxVwaIqziWBVfNrp4wNHyXYT%2BrF9OENbVS9r%2FC51GnK4yrGN5kmHTyKBKSrA9QnuF%2BxhAUdaYKd8kdjGKeHS2ROy0VrA7QbO1xzxO2RjX1kEkU4xkfhiG1GR8%2BwITMGZskP9f4z9K84QOMpJDmSL5BwPBueYErdQEoByZsGhHmA5NX3IPesahPunRmOvhxHYkdNVA94XrR8aoarfE4BbzreoiZKqHUBE%2BzYpFmnlw%3D%3D"`
 
 ## Felsökning
 1. **SSH mot äldre Cisco-enheter:**
