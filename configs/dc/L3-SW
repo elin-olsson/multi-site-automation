@@ -1,9 +1,10 @@
+conf ter
 hostname L3-SW
 !
 username netadmin role network-admin secret LabL0sen!
 dns domain lab.local
 !
-! --- VRF DEFINITION (Arista Syntax) ---
+! --- VRF DEFINITIONS (NYTT) ---
 vrf instance MGMT
 vrf instance SERVICES
 vrf instance USER
@@ -36,36 +37,18 @@ interface Ethernet5
 interface Ethernet6
    shutdown
 !
-! --- SVI TILLDELNING ---
 interface Vlan10
-   description HAProxy-VIP-Net (SERVICES VRF)
-   vrf SERVICES
+   description HAProxy-VIP-Net
    ip address 10.0.10.254/24
 !
 interface Vlan20
-   description Services-Gateway (MGMT VRF)
-   vrf MGMT
+   description Services-Gateway
    ip address 10.0.20.254/24
 !
-! --- AKTIVERA ROUTING ---
 ip routing
-ip routing vrf MGMT
-ip routing vrf SERVICES
-ip routing vrf USER
-!
-! --- STATISK ROUTING (VRF MGMT) ---
-! Utgående trafik mot WAN (via CE-DC1)
-ip route vrf MGMT 0.0.0.0/0 10.0.20.1
-ip route vrf MGMT 10.1.30.0/24 10.0.20.1
-! Svarstrafik till SERVICES (Inter-VRF via egen IP)
-ip route vrf MGMT 10.0.10.0/24 10.0.10.254
-!
-! --- STATISK ROUTING (VRF SERVICES/USER - WORKAROUND) ---
-! Peka default route mot L3-SW:s egen IP i MGMT-VRF för att lösa Route Leaking
-ip route vrf SERVICES 0.0.0.0/0 10.0.20.254
-ip route vrf USER 0.0.0.0/0 10.0.20.254
 !
 management ssh
    no shutdown
 !
 end
+wr

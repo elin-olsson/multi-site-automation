@@ -1,0 +1,42 @@
+
+## linux /etc/snmp/snmpd.conf
+createUser authPrivUser SHA "authPassword" AES "privPassword"
+
+# download trap
+sudo apt install snmptrapd
+
+# lägg de raden in /etc/snmp/snmptrapd.conf
+disableAuthorization yes
+authCommunity log public
+authCommunity execute public
+authCommunity net public
+
+# starta tjänsten
+sudo systemctl enable --now snmptrapd
+
+
+
+## snmp config arista
+conf t
+snmp-server view ALL iso included
+snmp-server group V3GROUP v3 priv read ALL
+snmp-server user authPrivUser V3GROUP v3 auth sha authPassword priv aes privPassword
+
+# traps
+snmp-server host 10.0.20.60 vrf default version 3 priv authPrivUser
+
+# aktivera önskade traps
+snmp-server enable traps
+snmp-server enable traps entity
+snmp-server enable traps snmp
+snmp-server enable traps ospf
+snmp-server enable traps bgp
+
+
+
+
+
+
+
+
+
