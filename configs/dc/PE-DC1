@@ -33,6 +33,10 @@ router bgp 65010
   redistribute connected
   redistribute static
  exit-address-family
+ip prefix-list BRANCH-A seq 5 permit 10.1.30.0/24
+route-map SET-LP-BRANCH-A permit 10
+ match ip address prefix-list BRANCH-A
+ set local-preference 150
 ip prefix-list BRANCH-B seq 5 permit 10.2.30.0/24
 route-map SET-LP-BRANCH-B permit 10
  match ip address prefix-list BRANCH-B
