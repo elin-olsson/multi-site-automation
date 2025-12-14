@@ -40,5 +40,10 @@ route-map DEFAULT-IN permit 10
 !
 no ip route 0.0.0.0 0.0.0.0 192.168.122.1
 !
+ip prefix-list BRANCHA seq 5 permit 10.1.30.0/24
+route-map SET-COMM-A permit 10
+ match ip address prefix-list BRANCHA
+ set community 65000:210 additive
+ set local-preference 150
 end
 wr
