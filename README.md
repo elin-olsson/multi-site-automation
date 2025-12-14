@@ -5,7 +5,7 @@ Projekt inom kursen *Routing och Switching Avancerad*.
 Syftet är att designa, implementera och automatisera en multi-site-topologi med redundans, VRF-segmentering och centraliserad serverhantering via Puppet. Topologin körs i GNS3 och består av routrar (Cisco/Arista), switchar och Linux-servrar.
 
 ## 👥 Gruppmedlemmar
-Elin, Martin, Jacke, Rafael
+Elin, Martin, Jacob, Rafael
 
 ---
 
