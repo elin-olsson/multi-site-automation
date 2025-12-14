@@ -11,7 +11,7 @@ Elin, Martin, Jacke, Rafael
 
 ## 📂 Struktur på Repot
 
-Här är en guide till var ni hittar specifik information i repot:
+Här är en guide till hur du hittar specifik information i repot:
 
 * **`docs/`** – Projektets huvudarkiv för dokumentation.
     * [`architecture.md`](docs/architecture.md): Detaljerad design, IP-plan, BGP-policy och tjänstebeskrivning.
@@ -46,7 +46,7 @@ Ladda in konfigurationerna från mappen `configs/` på respektive enhet.
 **Verifiering:** Se förväntat resultat i `docs/verification-CE-A.txt`.
 
 ### 2. Infrastrukturtjänster  
-Innan automationen kan köras måste kärntjänsterna i DC installeras manuellt.
+Innan automationen kan köras måste tjänsterna i DC installeras manuellt.
 **Se [`docs/manual_install_notes.md`](docs/manual_install_notes.md) för exakta kommandon.**
 
 1.  **DNS & DHCP (`nameserver-dhcp`):** Krävs för nätverkskommunikation och PXE.
