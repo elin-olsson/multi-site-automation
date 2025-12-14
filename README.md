@@ -64,11 +64,3 @@ När Puppet Mastern är aktiv:
 ---
 
 ---
-
-## ✅ Status vid inlämning
-
-* **Redundans:** DC hanterar bortfall av en CE-router utan avbrott för klienterna.
-* **Tjänster:** Lastbalanserad webb (HAProxy), DNS/DHCP och Terminalserver är i drift.
-* **Automation:** PXE-boot och Puppet-provisionering fungerar för nya noder.
-* **Mätbarhet:** Central övervakning via LibreNMS med SNMPv3 och Traps.
-* **Routing:** Full BGP-reachability mellan alla sajter (DC, Branch A, Branch B).
