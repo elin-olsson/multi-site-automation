@@ -135,15 +135,22 @@ Följ officiell dokumentation för Ubuntu/Debian (Nginx, PHP, MariaDB).
    authCommunity log public
    authCommunity execute public
    authCommunity net public
+   # lägg en rad till varje cisco enhet och med egen EngineID
    createUser -e 8000000903000C5BEE5B0000 authPrivUser SHA authPassword AES privPassword
    traphandle default /opt/librenms/snmptrap.php
    ```
 
-3. Starta:
+3. Konfigurera /etc/systemd/system/snmptrapd.service.d/mibs.conf för Ciscokompatibilitet:
+   ```bash
+   [Service]
+    Environment=MIBDIRS=+/opt/librenms/mibs:/opt/librenms/mibs/cisco
+    Environment=MIBS=+IF-MIB
+   ```
+
+4. Starta:
    ```bash
    sudo systemctl enable --now snmptrapd
    ```
-
 ### Cisco-enheter (SNMPv3 & Traps)
 ```cisco
 conf t
