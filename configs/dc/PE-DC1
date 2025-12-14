@@ -30,6 +30,8 @@ router bgp 65010
   neighbor 10.254.1.1 default-originate  <--- NYTT KOMMANDO
   neighbor 192.168.122.200 activate
   neighbor 192.168.122.248 activate
+  neighbor 192.168.122.200 route-map SET-LP-BRANCH-B in
+  neighbor 192.168.122.248 route-map SET-LP-BRANCH-A in
   redistribute connected
   redistribute static
  exit-address-family
