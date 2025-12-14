@@ -24,6 +24,7 @@ router bgp 65001
   neighbor 10.254.2.1 activate
   neighbor 10.254.2.1 default-originate
   neighbor 192.168.122.190 activate
+  route-map ALLOW-ALL permit 10
  exit-address-family
 !
 ip route 0.0.0.0 0.0.0.0 192.168.122.1
