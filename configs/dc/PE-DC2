@@ -31,6 +31,8 @@ router bgp 65011
 !
 ip route 0.0.0.0 0.0.0.0 192.168.122.1
 ip route 10.0.20.0 255.255.255.0 10.254.1.5
+ip route 10.0.10.0 255.255.255.0 10.254.1.5
+
 !
 ip access-list standard DC-SERVICES
  permit 10.0.20.0 0.0.0.255
@@ -41,3 +43,25 @@ line vty 0 4
  login local
  transport input ssh
 !
+router bgp 65011
+ neighbor 192.168.122.200 remote-as 65002
+ neighbor 192.168.122.248 remote-as 65001
+ !
+ address-family ipv4
+  neighbor 192.168.122.200 activate
+  neighbor 192.168.122.248 activate
+  neighbor 192.168.122.200 route-map SET-LP-BRANCH-B in
+  neighbor 192.168.122.248 route-map SET-LP-BRANCH-A in
+ exit-address-family
+!
+ip prefix-list BRANCH-A seq 5 permit 10.1.30.0/24
+route-map SET-LP-BRANCH-A permit 10
+ match ip address prefix-list BRANCH-A
+ set local-preference 150
+!
+ip prefix-list BRANCH-B seq 5 permit 10.2.30.0/24
+route-map SET-LP-BRANCH-B permit 10
+ match ip address prefix-list BRANCH-B
+ set local-preference 150
+end
+wr
