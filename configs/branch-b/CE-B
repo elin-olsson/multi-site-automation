@@ -44,5 +44,10 @@ route-map DEFAULT-IN permit 10
 !
 no ip route 0.0.0.0 0.0.0.0 192.168.122.1
 !
+ip prefix-list MYNET seq 5 permit 10.2.30.0/24
+route-map SET-COMMUNITY permit 10
+ match ip address prefix-list MYNET
+ set community 65000:220 additive
+ set local-preference 150
 end
 wr
